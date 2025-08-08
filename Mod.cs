@@ -18,7 +18,7 @@ namespace AssetEditorTools
             {
 				if (mode == LoadMode.LoadAsset || mode == LoadMode.NewAsset) 
                 {
-					var view = UIView.GetAView();
+                    var view = UIView.GetAView();
 			        var FullScreenContainer = view.FindUIComponent("FullScreenContainer");
 			        var DecorationProperties = FullScreenContainer.Find<UIPanel>("DecorationProperties");
 			        var Container = DecorationProperties.Find<UIScrollablePanel>("Container");
