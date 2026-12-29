@@ -3,6 +3,7 @@ using System;
 using AssetEditorTools.Utils;
 using ColossalFramework.UI;
 using AssetEditorTools.Panels;
+using CitiesHarmony.API;
 
 namespace AssetEditorTools
 {
@@ -11,7 +12,17 @@ namespace AssetEditorTools
         public string Name => "Asset Editor Tools";
 
         public string Description => "Allows you to change the PrefabAI, UICategory, UIPriority and ItemClass in the Asset Editor. including building, vehicle, citizen, network etc.";
-    
+
+        public void OnEnabled()
+        {
+            HarmonyHelper.DoOnHarmonyReady(PatchUtil.PatchAll);
+        }
+
+        public void OnDisabled()
+        {
+            if (HarmonyHelper.IsHarmonyInstalled) PatchUtil.UnpatchAll();
+        }
+
         public override void OnLevelLoaded(LoadMode mode) 
         {
 			try 
