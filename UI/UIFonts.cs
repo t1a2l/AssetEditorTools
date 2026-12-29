@@ -22,7 +22,7 @@ namespace AssetEditorTools.UI
             {
                 if (s_regular == null)
                 {
-                    s_regular = Resources.FindObjectsOfTypeAll<UIFont>().FirstOrDefault((UIFont f) => f.name == "OpenSans-Regular");
+                    s_regular = Resources.FindObjectsOfTypeAll<UIFont>().FirstOrDefault(f => f.name == "OpenSans-Regular");
                 }
 
                 return s_regular;
@@ -38,7 +38,7 @@ namespace AssetEditorTools.UI
             {
                 if (s_semiBold == null)
                 {
-                    s_semiBold = Resources.FindObjectsOfTypeAll<UIFont>().FirstOrDefault((UIFont f) => f.name == "OpenSans-Semibold");
+                    s_semiBold = Resources.FindObjectsOfTypeAll<UIFont>().FirstOrDefault(f => f.name == "OpenSans-Semibold");
                 }
 
                 return s_semiBold;

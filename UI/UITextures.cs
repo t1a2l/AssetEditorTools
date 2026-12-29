@@ -14,10 +14,10 @@ namespace AssetEditorTools.UI
     public static class UITextures
     {
         // Dictionary to cache texture atlas lookups.
-        private static readonly Dictionary<string, UITextureAtlas> TextureCache = new();
+        private static readonly Dictionary<string, UITextureAtlas> TextureCache = [];
 
         // Dictionary to cache texture file lookups.
-        private static readonly Dictionary<string, UITextureAtlas> FileCache = new();
+        private static readonly Dictionary<string, UITextureAtlas> FileCache = [];
 
         /// <summary>
         /// Gets the "ingame" atlas.
@@ -82,14 +82,14 @@ namespace AssetEditorTools.UI
         /// </summary>
         /// <param name="fileName">Atlas file name (".png" will be appended to make the filename).</param>
         /// <returns>New texture atlas containing four sprites (disabled, normal, pressed, hovered).</returns>
-        public static UITextureAtlas LoadQuadSpriteAtlas(string fileName) => LoadSpriteAtlas(fileName, new string[] { "disabled", "normal", "pressed", "hovered" });
+        public static UITextureAtlas LoadQuadSpriteAtlas(string fileName) => LoadSpriteAtlas(fileName, ["disabled", "normal", "pressed", "hovered"]);
 
         /// <summary>
         /// Loads a single-sprite texture atlas from a given .png file.
         /// </summary>
         /// <param name="fileName">Atlas file name (".png" will be appended to make the filename).</param>
         /// <returns>New texture atlas.</returns>
-        public static UITextureAtlas LoadSingleSpriteAtlas(string fileName) => LoadSpriteAtlas(fileName, new string[] { "normal" });
+        public static UITextureAtlas LoadSingleSpriteAtlas(string fileName) => LoadSpriteAtlas(fileName, ["normal"]);
 
         /// <summary>
         /// Loads a texture atlas from a given .png file.

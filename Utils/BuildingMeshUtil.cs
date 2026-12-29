@@ -7,7 +7,7 @@ namespace AssetEditorTools.Utils
     public static class BuildingMeshUtil
     {
         // Buildings whose model was too big for the game to add walls to, so it is empty now
-        private static readonly HashSet<int> brokenBuildings = new();
+        private static readonly HashSet<int> brokenBuildings = [];
 
         public static bool IsAssetEditor()
         {
