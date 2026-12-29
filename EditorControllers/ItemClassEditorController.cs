@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using AssetEditorTools.Panels;
 using ColossalFramework;
+using AssetEditorTools.Utils;
 using ColossalFramework.UI;
 using UnityEngine;
 
@@ -87,35 +88,24 @@ namespace AssetEditorTools.EditorControllers
                 if (itemClassPanel.m_itemClassDropDown.selectedValue == itemClass.Key)
                 {
                     BuildingInfo bi = info as BuildingInfo;
-                    if (bi != null)
-                    {
-                        bi.m_class = itemClass.Value;
-                    }
+                    bi?.m_class = itemClass.Value;
+
                     NetInfo ni = info as NetInfo;
-                    if (ni != null)
-                    {
-                        ni.m_class = itemClass.Value;
-                    }
+                    ni?.m_class = itemClass.Value;
+
                     PropInfo pi = info as PropInfo;
-                    if (pi != null)
-                    {
-                        pi.m_class = itemClass.Value;
-                    }
+                    pi?.m_class = itemClass.Value;
+
                     TransportInfo ti = info as TransportInfo;
-                    if (ti != null)
-                    {
-                        ti.m_class = itemClass.Value;
-                    }
+                    ti?.m_class = itemClass.Value;
+
                     TreeInfo tri = info as TreeInfo;
-                    if (tri != null)
-                    {
-                        tri.m_class = itemClass.Value;
-                    }
+                    tri?.m_class = itemClass.Value;
+
                     VehicleInfo vi = info as VehicleInfo;
-                    if (vi != null)
-                    {
-                        vi.m_class = itemClass.Value;
-                    }
+                    vi?.m_class = itemClass.Value;
+
+                    ItemClassUtil.RefreshPanels(info);
                     return;
                 }
             }

@@ -27,7 +27,7 @@ namespace AssetEditorTools.Panels
 			backgroundSprite = "SubcategoriesPanel";
 			clipChildren = true;
 
-			categoryList = new();
+			categoryList = [];
 
 			width = 393;
 			height = 35;
@@ -91,7 +91,7 @@ namespace AssetEditorTools.Panels
 				}
 			}
 
-			List<CategoryInfo> reducedCategoryList = new();
+			List<CategoryInfo> reducedCategoryList = [];
 
 			while (categoryList.Count > 0) 
 			{

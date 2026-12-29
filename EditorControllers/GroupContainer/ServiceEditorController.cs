@@ -1,5 +1,6 @@
 ﻿using System;
 using AssetEditorTools.Panels.GroupContainer;
+using AssetEditorTools.Utils;
 using ColossalFramework.UI;
 using UnityEngine;
 
@@ -61,52 +62,10 @@ namespace AssetEditorTools.EditorControllers.GroupContainer
 			servicePanel.m_serviceDropDown.selectedIndex = Array.IndexOf(servicePanel.m_serviceDropDown.items, checkService);
 		}
 
-		// Attempts to matches the selected item class service with the selected service.
-		private void ApplyNewService(UIComponent component, UIMouseEventParameter eventParam) 
+		// Gives the asset an existing item class with the selected Service, SubService and Level.
+		private void ApplyNewService(UIComponent component, UIMouseEventParameter eventParam)
 		{
-			ref PrefabInfo info = ref m_toolController.m_editPrefabInfo;
-			foreach(ItemClassCollection collection in FindObjectsOfType<ItemClassCollection>()) 
-			{
-				foreach(ItemClass itemClass in collection.m_classes)
-				{
-					if(servicePanel.m_serviceDropDown.selectedValue == itemClass.m_service.ToString())
-					{
-						BuildingInfo bi = info as BuildingInfo;
-						if(bi != null) 
-						{
-							bi.m_class.m_service = itemClass.m_service;
-						}
-						NetInfo ni = info as NetInfo;
-						if(ni != null) 
-						{
-							ni.m_class.m_service = itemClass.m_service;
-						}
-						PropInfo pi = info as PropInfo;
-						if(pi != null) 
-						{
-							pi.m_class.m_service = itemClass.m_service;
-						}
-						TransportInfo ti = info as TransportInfo;
-						if(ti != null) 
-						{
-							ti.m_class.m_service = itemClass.m_service;
-						}
-						TreeInfo tri = info as TreeInfo;
-						if(tri != null) 
-						{
-							tri.m_class.m_service = itemClass.m_service;
-						}
-						VehicleInfo vi = info as VehicleInfo;
-						if(vi != null) 
-						{
-							vi.m_class.m_service = itemClass.m_service;
-						}
-						return;
-					}
-				}
-
-			}
-			
+			ItemClassUtil.ApplySelection();
 		}
 
 	}

@@ -59,10 +59,10 @@ namespace AssetEditorTools.EditorControllers
 			}
 		}
 
-		private void RefreshPropertiesPanel(PrefabInfo prefabInfo) 
+		private void RefreshPropertiesPanel(PrefabInfo prefabInfo)
 		{
 			var decorationProperties = UIView.GetAView().FindUIComponent("FullScreenContainer").Find<UIPanel>("DecorationProperties");
-			decorationProperties.GetType().InvokeMember("Refresh", BindingFlags.InvokeMethod | BindingFlags.NonPublic, null, decorationProperties, new object[] {prefabInfo});
+			decorationProperties.GetType().InvokeMember("Refresh", BindingFlags.InvokeMethod | BindingFlags.NonPublic, null, decorationProperties, [prefabInfo]);
 		}
 
         private void InitializeAI(PrefabInfo info, PrefabAI newAI)

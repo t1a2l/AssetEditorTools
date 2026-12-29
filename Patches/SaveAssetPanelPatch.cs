@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using AssetEditorTools.Utils;
-using ColossalFramework.UI;
 using HarmonyLib;
 
 namespace AssetEditorTools.Patches
@@ -56,7 +55,7 @@ namespace AssetEditorTools.Patches
                     // Autosave runs again and again, so only show it once
                     if (!autoSave || lastAutoSaveWarning != names)
                     {
-                        Show("The asset was not saved. These parts have too many vertices, so the game would save them without a model:\n" + names);
+                        MessageUtil.Show("The asset was not saved. These parts have too many vertices, so the game would save them without a model:\n" + names);
                     }
                     if (autoSave)
                     {
@@ -72,7 +71,7 @@ namespace AssetEditorTools.Patches
                     if (!autoSave && lastEmptyWarning != names)
                     {
                         lastEmptyWarning = names;
-                        Show("The asset was not saved yet. The model of these parts is empty or can't be read, so they will be invisible:\n" + names + "\n\nSave again to save it anyway.");
+                        MessageUtil.Show("The asset was not saved yet. The model of these parts is empty or can't be read, so they will be invisible:\n" + names + "\n\nSave again to save it anyway.");
                         return false;
                     }
                 }
@@ -82,11 +81,6 @@ namespace AssetEditorTools.Patches
                 LogHelper.Error("Checking the asset before saving failed: {0}", ex);
             }
             return true;
-        }
-
-        private static void Show(string message)
-        {
-            UIView.library.ShowModal<ExceptionPanel>("ExceptionPanel").SetMessage("Asset Editor Tools", message, false);
         }
     }
 }
