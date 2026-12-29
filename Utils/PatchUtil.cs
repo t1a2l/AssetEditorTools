@@ -20,6 +20,8 @@ namespace AssetEditorTools.Utils
             Patch(harmony, typeof(BuildingInfoBasePatch));
             Patch(harmony, typeof(SaveRoutinePatch));
             Patch(harmony, typeof(AutoSavePatch));
+            Patch(harmony, typeof(LoadAssetPanelPatch));
+            Patch(harmony, typeof(BuildingAIPatch));
         }
 
         public static void UnpatchAll()
